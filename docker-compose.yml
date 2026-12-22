@@ -1,0 +1,11 @@
+services:
+  blog:
+    build: .
+    user: "1000:1000"
+    environment:
+      HOME: /tmp
+    ports:
+      - "127.0.0.1:4000:4000"
+    volumes:
+      - .:/site
+    command: bundle exec jekyll serve --host 0.0.0.0 --drafts --force_polling --destination /tmp/_site

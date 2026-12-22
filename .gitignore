@@ -1,9 +1,7 @@
-### Jekyll ###
 .jekyll-cache
+.sass-cache
 _site
 Gemfile.lock
-
-### Gulp ###
-#
-### MacOS ###
+# 저장소가 공개라서 초안은 올리지 않는다
+_drafts
 *.DS_Store
