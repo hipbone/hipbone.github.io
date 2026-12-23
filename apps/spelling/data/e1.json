@@ -1,0 +1,12 @@
+{
+  "level": "e1",
+  "islands": [
+    {"id": "batchim", "name": "받침 섬"},
+    {"id": "sound", "name": "소리와 글자 섬"},
+    {"id": "vowel", "name": "ㅐ와 ㅔ 섬"},
+    {"id": "confuse", "name": "헷갈리는 말 섬"},
+    {"id": "spacing", "name": "띄어쓰기 섬"}
+  ],
+  "questions": [],
+  "words": []
+}

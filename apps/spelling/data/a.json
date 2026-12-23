@@ -1,0 +1,12 @@
+{
+  "level": "a",
+  "islands": [
+    {"id": "saisiot", "name": "사이시옷 섬"},
+    {"id": "confuse", "name": "헷갈리는 말 섬"},
+    {"id": "loanword", "name": "외래어 섬"},
+    {"id": "spacing", "name": "띄어쓰기 섬"},
+    {"id": "work", "name": "업무 글쓰기 섬"}
+  ],
+  "questions": [],
+  "words": []
+}

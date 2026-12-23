@@ -1,0 +1,12 @@
+{
+  "level": "m",
+  "islands": [
+    {"id": "ending", "name": "말끝 섬"},
+    {"id": "confuse", "name": "헷갈리는 말 섬"},
+    {"id": "saisiot", "name": "사이시옷 섬"},
+    {"id": "spacing", "name": "띄어쓰기 섬"},
+    {"id": "tricky", "name": "틀리기 쉬운 말 섬"}
+  ],
+  "questions": [],
+  "words": []
+}
