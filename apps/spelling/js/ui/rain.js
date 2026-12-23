@@ -29,7 +29,7 @@ export async function renderRain(app, { profileId }) {
   const lives = el('span', { class: 'lives' }, hearts(RAIN_LIVES, RAIN_LIVES));
   const screen = el('section', { class: 'screen rain' },
     topBar('글자 비', () => (rain.score > 0 || rain.missed.length > 0 ? finish() : home()), score, lives),
-    field, el('div', { class: 'sea', 'aria-hidden': 'true' }));
+    field, el('div', { class: 'waves', 'aria-hidden': 'true' }));
 
   function burst(node, text, className) {
     node.disabled = true;

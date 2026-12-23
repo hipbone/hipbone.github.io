@@ -1,5 +1,6 @@
 import { BOSS_HITS, BOSS_MISSES, WALK_COUNT } from '../config.js';
 import { loadContent } from '../content.js';
+import { hasAllGlyphs } from '../glyphs.js';
 import { pickQuestions } from '../picker.js';
 import { isGiftReady, recordAnswer, recordBossWin, recordCombo } from '../profiles.js';
 import { answerRound, createRound, retryBoss } from '../round.js';
@@ -20,7 +21,8 @@ export function questionCard(question, { rng, scene, onAnswer, onNext }) {
   const [before, after] = question.sentence.split('{}');
   const blank = el('span', { class: 'blank' }, '\u00a0');
   const sheet = el('div', { class: 'sheet', role: 'status' });
-  const card = el('div', { class: 'card' },
+  const inGameFont = hasAllGlyphs(question.sentence + question.answer + question.wrong);
+  const card = el('div', { class: inGameFont ? 'card' : 'card system-font' },
     el('p', { class: 'sentence' }, before, blank, after));
 
   const choose = (choice) => {
