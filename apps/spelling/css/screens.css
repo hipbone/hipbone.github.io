@@ -186,3 +186,59 @@
 .no .hero { animation: shake .2s 2; }
 .ok .goblin { animation: shake .2s 3; }
 .message .sticker, .message .goblin { animation: arrive .5s ease-out; }
+
+/* ---- Word rain ---- */
+.rain { height: 100dvh; padding-bottom: 0; overflow: hidden; }
+.lives { display: block; }
+.rain .hearts { color: inherit; }
+.rain .hearts svg { color: #d6304c; }
+.field { position: relative; flex: 1; margin: 0 -1rem; overflow: hidden; }
+.drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  min-height: 3.2rem;
+  padding: .5rem .9rem;
+  border-radius: 1.6rem;
+  background: var(--paper);
+  font-size: 1.25rem;
+  white-space: nowrap;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.drop.popped { background: var(--sun); }
+.drop.popped::before { content: "✓ "; }
+.drop.oops { background: #ffd3da; }
+.drop:disabled { opacity: 0; transition: opacity .3s .4s; pointer-events: none; }
+.sea {
+  height: 6rem;
+  margin: 0 -1rem;
+  flex: none;
+  background: var(--sea);
+  -webkit-mask: radial-gradient(circle at 1rem 0, #0000 .9rem, #000 .95rem) repeat-x 0 0 / 2rem 100%;
+  mask: radial-gradient(circle at 1rem 0, #0000 .9rem, #000 .95rem) repeat-x 0 0 / 2rem 100%;
+}
+.cover { position: absolute; z-index: 2; inset: 4rem 0 0; display: grid; place-items: center; padding: 1rem; }
+.cover .panel { width: 100%; max-width: 24rem; box-shadow: 0 .4rem 0 var(--line); }
+.result { text-align: center; }
+.result strong { font-size: 2rem; font-weight: 400; }
+.missed { display: grid; gap: .9rem; }
+.missed del { margin-right: .6rem; }
+.missed strong { font-size: 1.2rem; font-weight: 400; color: #1f6b34; }
+.missed p { font-size: .95rem; }
+
+/* ---- Duel ---- */
+.fighters { grid-template-columns: repeat(2, 1fr); }
+.fighters button { padding: .6rem; background: var(--paper); }
+.fighters button:disabled { opacity: .6; }
+.fighters small { display: block; }
+.btn:disabled { opacity: .5; }
+.scoreboard { display: grid; gap: .5rem; width: 100%; }
+.scoreboard li { display: flex; align-items: center; gap: .7rem; padding: .2rem 1rem; border: 3px solid #0000; border-radius: 1rem; background: #ffffffb3; text-align: left; }
+.scoreboard li.now { border-color: var(--coral-deep); background: var(--paper); }
+.scoreboard span { margin-left: auto; }
+.scoreboard .hero { flex: none; width: 2.2rem; }
+.turn > .hero { width: 9rem; animation: arrive .5s ease-out; }
+.message .parade { margin: 0; }
+.message .parade .hero { width: 6.5rem; }

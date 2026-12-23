@@ -2,9 +2,11 @@ import { emptyState, KEY, loadState, saveState } from './storage.js';
 import { setSound } from './sound.js';
 import { button, el, showScreen } from './ui/dom.js';
 import { download } from './ui/download.js';
+import { renderDuel } from './ui/duel.js';
 import { renderEdit, renderHome } from './ui/home.js';
 import { renderMap, renderStickers } from './ui/map.js';
 import { renderAdventure } from './ui/quiz.js';
+import { renderRain } from './ui/rain.js';
 
 const screens = {
   home: renderHome,
@@ -12,6 +14,8 @@ const screens = {
   map: renderMap,
   stickers: renderStickers,
   adventure: renderAdventure,
+  rain: renderRain,
+  duel: renderDuel,
 };
 
 // Wrapped because even touching window.localStorage throws in some private modes.
