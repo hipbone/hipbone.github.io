@@ -131,6 +131,8 @@ exclude:
   - vendor
   - .bundle
   - .sass-cache
+  - docs
+  - tests
   - Dockerfile
   - docker-compose.yml
   - Gemfile
