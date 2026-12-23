@@ -53,7 +53,8 @@ export function renderHome(app) {
     players.length < MAX_PROFILES && button('친구 추가', () => app.go('edit'), players.length > 0 ? 'btn quiet' : 'btn'),
     el('div', { class: 'grow' }),
     players.length >= 2 && button('번갈아 대결하기', () => app.go('duel'), 'btn sun'),
-    el('div', { class: 'ground' }, button('보호자 화면', () => app.go('guardian'), 'link')));
+    el('div', { class: 'ground' }, button('보호자 화면', () => app.go('guardian'), 'link'),
+      el('a', { class: 'link', href: '../../' }, '다른 앱 보기')));
 }
 
 function choiceGroup(label, options, selected, onSelect) {

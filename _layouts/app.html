@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article>
+  <img class="cover" src="{{ page.image | relative_url }}" alt="" width="640" height="380">
+  <h1>{{ page.title }}</h1>
+  <p class="lead">{{ page.description }}</p>
+  <a class="go" href="{{ page.app_url | relative_url }}">{{ page.start | default: '시작하기' }}</a>
+{{ content }}
+  <a class="go" href="{{ page.app_url | relative_url }}">{{ page.start | default: '시작하기' }}</a>
+  <p class="more"><a href="{{ '/' | relative_url }}">다른 앱 구경하기</a></p>
+</article>

@@ -100,6 +100,7 @@ svg { display: block; }
 .btn.quiet { background: var(--paper); box-shadow: 0 .3rem 0 var(--line); color: var(--ink); }
 .btn.sea { background: var(--sea); box-shadow: 0 .3rem 0 #1d6398; color: #fff; }
 .btn.sun { background: var(--sun); box-shadow: 0 .3rem 0 var(--sun-deep); color: var(--ink); }
+a.link { display: inline-block; color: inherit; }
 .link { min-height: 3rem; padding: .4rem .8rem; text-decoration: underline; text-underline-offset: .25rem; }
 .row { display: flex; gap: .7rem; }
 .row > * { flex: 1; }

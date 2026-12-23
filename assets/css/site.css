@@ -1,0 +1,137 @@
+/* A neighbourhood stationery shop: green sign, striped awning, apps as toy boxes on a shelf. */
+@font-face {
+  font-family: Jua;
+  src: url("../../apps/spelling/fonts/Jua.woff2") format("woff2"); /* shared with the game, so it is downloaded once */
+  font-display: swap;
+}
+
+:root {
+  --sign: #17594a;
+  --wall: #c9ecdc;
+  --ink: #12382f;
+  --red: #f0554a;
+  --yellow: #ffc93c;
+  --wood: #b9763c;
+  --wood-dark: #8d5526;
+  --system: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--wall);
+  color: var(--ink);
+  font-family: Jua, var(--system);
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-underline-offset: .2em; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2 { font-weight: 400; line-height: 1.25; text-wrap: balance; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+.sign :focus-visible { outline-color: #fff; }
+main { max-width: 62rem; margin: auto; padding: 1.4rem 1rem 2rem; }
+footer { padding: 1rem 1rem 2.5rem; text-align: center; color: var(--sign); }
+
+/* Sign: one disc per letter, like an old shop front */
+.sign { padding: 1.3rem 1rem 1rem; background: var(--sign); color: #d9f3e6; text-align: center; font-size: 1.1rem; }
+.logo { display: inline-flex; gap: .12em; font-size: clamp(2.2rem, 10vw, 3.6rem); text-decoration: none; }
+.logo.small { font-size: 1.7rem; }
+.logo span {
+  display: grid;
+  place-items: center;
+  width: 1.45em;
+  height: 1.45em;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--sign);
+  line-height: 1;
+}
+.logo span:nth-child(-n+2) { background: var(--yellow); }
+.sign p { margin-top: .5rem; }
+.awning {
+  --scallop: radial-gradient(circle at 20px 34px, #000 20px, #0000 20.5px) 50% 0 / 40px 100%;
+  height: 54px;
+  background: repeating-linear-gradient(90deg, var(--red) 0 40px, #fff 40px 80px) calc(50% + 20px) 0 / 80px 100%;
+  -webkit-mask: var(--scallop), linear-gradient(#000 0 0) 0 0 / 100% 34px no-repeat;
+  mask: var(--scallop), linear-gradient(#000 0 0) 0 0 / 100% 34px no-repeat;
+}
+
+/* Shelf: every item carries its own piece of board, so rows line up with any number of apps */
+.shelf { display: grid; gap: 2.4rem 0; padding: 0; list-style: none; }
+.shelf li {
+  display: flex;
+  align-items: flex-end;
+  padding: 0 .8rem;
+  border-bottom: 18px solid var(--wood);
+  box-shadow: 0 7px 0 var(--wood-dark);
+}
+.box { display: block; width: 100%; border-radius: 14px 14px 0 0; overflow: hidden; text-decoration: none; transition: transform .2s; transform-origin: bottom; }
+.box img { width: 100%; }
+.box:hover { transform: scale(1.015); }
+.label { padding: .9rem 1.1rem 1.1rem; background: var(--yellow); }
+.label h2 { font-size: 1.8rem; }
+.label p { font-size: 1.08rem; }
+.go {
+  display: block;
+  margin-top: .8rem;
+  padding: .75rem 1.4rem;
+  border-radius: 999px;
+  background: var(--sign);
+  color: #fff;
+  text-align: center;
+  font-size: 1.25rem;
+  text-decoration: none;
+}
+.go:hover, .box:hover .go { background: #0f4236; }
+.empty {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border: 3px dashed #5f9a87;
+  border-bottom: 0;
+  border-radius: 14px 14px 0 0;
+  color: var(--sign);
+}
+.empty img { width: 56px; }
+
+.quiz { margin-top: 2.6rem; padding: 1.4rem 1.2rem; border-radius: 18px; background: #fff; }
+.quiz h2 { font-size: 1.5rem; }
+.sentence { margin: .7rem 0 1rem; font-size: 1.35rem; }
+.sentence b { display: inline-block; min-width: 3.4em; border-bottom: 3px dashed var(--ink); text-align: center; font-weight: 400; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.choices button { padding: .9rem .4rem; border: 0; border-radius: 14px; background: var(--yellow); color: var(--ink); font: inherit; font-size: 1.35rem; cursor: pointer; }
+.choices .right { background: #8fdc9b; }
+.choices .wrong { background: #e4e8e6; color: #44524e; text-decoration: line-through; }
+.result { min-height: 3em; margin-top: .8rem; }
+
+/* App post */
+article { max-width: 42rem; margin: auto; }
+article .cover { width: 100%; border-radius: 18px; }
+article h1 { margin-top: 1.2rem; font-size: 2.1rem; }
+article h2 { margin: 2.2rem 0 .6rem; font-size: 1.55rem; }
+article h3 { margin-bottom: .2rem; font-size: 1.25rem; font-weight: 400; }
+article p, article li { font-family: var(--system); font-size: 1.06rem; line-height: 1.7; }
+article .lead { font-size: 1.15rem; }
+article > .go { margin-top: 1.4rem; padding: 1rem; font-size: 1.4rem; }
+article > .go + p:not(.more) { margin-top: 1.6rem; }
+.modes { display: grid; gap: 1.6rem; }
+.modes img { width: 100%; max-width: 15rem; margin: 0 auto .8rem; border: 6px solid #fff; border-radius: 20px; }
+.more { margin-top: 1.2rem; text-align: center; }
+.lost { text-align: center; }
+.lost img { margin: 1rem auto 0; }
+
+@media (min-width: 640px) {
+  .shelf { grid-template-columns: 1fr 1fr; }
+  .shelf li { padding: 0 1.6rem; }
+  .empty { flex-direction: column; justify-content: center; padding: 2rem 1rem; text-align: center; }
+  .empty img { width: 100px; }
+  .quiz { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 0 2rem; padding: 1.6rem 2rem; }
+  .quiz h2, .quiz .result { grid-column: 1 / -1; }
+  .result { min-height: 1.5em; }
+  .modes { grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { .box { transition: none; } }

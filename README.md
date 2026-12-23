@@ -1,6 +1,6 @@
-# 그냥 Blog
+# 심심문방구
 
-<https://hipbone.github.io> (Jekyll, Minimal Mistakes 테마)
+<https://hipbone.github.io> 작은 웹앱을 모아 소개하는 사이트. Jekyll로 만들고 테마는 쓰지 않는다.
 
 ## 미리보기
 
@@ -8,36 +8,36 @@
 docker compose up
 ```
 
-<http://localhost:4000>에서 확인한다. 글을 고치면 자동으로 다시 빌드되고, `Ctrl+C`로 끝낸다.
-`_config.yml`을 바꿨을 때는 다시 실행해야 한다.
+<http://localhost:4000>에서 확인한다. 파일을 고치면 자동으로 다시 빌드되고, `Ctrl+C`로 끝낸다.
+`_config.yml`을 바꿨을 때는 다시 실행해야 한다. `main`에 push하면 공개된다.
 
-## 글쓰기
+## 구조
 
-1. `_drafts/my-post.md`에 초안을 쓴다. 이 폴더는 git에 올라가지 않는다.
-2. 다 쓰면 `_posts/YYYY-MM-DD-my-post.md`로 옮긴다. 파일 이름은 주소가 되므로 영문으로 쓴다.
-3. `main`에 push하면 공개된다.
+- `index.html`: 첫 화면. `_posts/`의 글을 최신순으로 선반에 놓는다.
+- `_posts/`: 앱 소개 글. 글 하나가 앱 하나다.
+- `_layouts/`: 공통 틀(`default.html`)과 소개 글 틀(`app.html`)
+- `assets/`: 스타일, 그림, 첫 화면 문제(`js/quiz.js`)
+- `apps/`: 앱. 검색에는 앱 대신 소개 글이 나오게 했다.
+
+## 앱 추가
+
+1. `apps/<이름>/`에 `index.html`과 필요한 파일을 넣는다. 맨 위에 front matter(`---` 블록)를 넣지 않는다.
+   `<head>`에 `<meta name="robots" content="noindex">`를, 화면에 `../../`로 가는 "다른 앱 보기" 링크를 넣는다.
+2. `_posts/YYYY-MM-DD-<이름>.md`에 소개 글을 쓴다. 주소는 `/<이름>/`이 되고 첫 화면에 저절로 나온다.
 
 ```markdown
 ---
-title: "글 제목"
-categories: [tech]
-tags: [jekyll]
-toc: true
+title: "앱 이름"
+description: "한 줄 소개"
+app_url: /apps/<이름>/
+image: /assets/apps/<이름>/cover.svg        # 640x380 비율
+share_image: /assets/apps/<이름>/share.png  # 선택. 링크를 공유할 때 나오는 1200x630 그림
 ---
 
-첫 문단은 목록에 요약으로 나온다.
-
-## 소제목
+소개 글
 ```
 
-카테고리도 주소에 들어가므로 영문으로 쓴다. 이미지와 첨부 파일은 `assets/`에 둔다.
-
-## 앱
-
-`apps/<이름>/`에 `index.html`을 넣으면 `/apps/<이름>/` 주소로 열린다. 빌드 단계는 없다.
-
-1. `apps/<이름>/`에 파일을 만든다. Jekyll이 그대로 복사하도록 파일 맨 위에 front matter(`---` 블록)를 넣지 않는다.
-2. `_data/apps.yml`에 제목, 설명, 주소를 추가하면 `/apps/` 목록에 나온다.
+`quiz`는 선택 항목이다. 넣으면 첫 화면의 "한 문제 풀어 볼래요?"에 나온다(`_posts/2026-12-24-spelling.md` 참고).
 
 모든 앱은 같은 `localStorage`를 함께 쓴다. 저장할 때 키 앞에 앱 이름을 붙인다(예: `spelling:v1`).
 

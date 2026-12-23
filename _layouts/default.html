@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  {%- assign heading = page.title | default: site.title -%}
+  {%- assign summary = page.description | default: site.description -%}
+  {%- assign share_image = page.share_image | default: '/assets/share.png' %}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ heading | escape }}{% if page.title %} - {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ summary | escape }}">
+  <meta name="theme-color" content="#17594a">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{{ heading | escape }}">
+  <meta property="og:description" content="{{ summary | escape }}">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
+  <meta property="og:image" content="{{ share_image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+  <link rel="preload" href="{{ '/apps/spelling/fonts/Jua.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+</head>
+<body>
+  <header class="sign">
+    {%- assign letters = site.title | split: '' -%}
+    {%- capture letter_discs %}{% for letter in letters %}<span aria-hidden="true">{{ letter }}</span>{% endfor %}{% endcapture %}
+    {% if page.url == '/' -%}
+    <h1 class="logo" aria-label="{{ site.title }}">{{ letter_discs }}</h1>
+    <p>{{ site.description }}</p>
+    {%- else -%}
+    <a class="logo small" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} 첫 화면으로">{{ letter_discs }}</a>
+    {%- endif %}
+  </header>
+  <div class="awning"></div>
+  <main>
+{{ content }}
+  </main>
+  <footer>가입 없이 바로 열려요.</footer>
+</body>
+</html>

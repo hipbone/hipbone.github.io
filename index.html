@@ -1,4 +1,35 @@
 ---
-layout: home
-author_profile: true
+layout: default
 ---
+<ul class="shelf">
+  {%- for app in site.posts %}
+  <li>
+    <a class="box" href="{{ app.url | relative_url }}">
+      <img src="{{ app.image | relative_url }}" alt="" width="640" height="380">
+      <div class="label">
+        <h2>{{ app.title }}</h2>
+        <p>{{ app.description }}</p>
+        <span class="go">구경하기</span>
+      </div>
+    </a>
+  </li>
+  {%- endfor %}
+  <li>
+    <div class="empty">
+      <img src="{{ '/assets/next.svg' | relative_url }}" alt="" width="130" height="150">
+      <p>다음 앱이 놓일 자리예요</p>
+    </div>
+  </li>
+</ul>
+
+{%- assign taste = site.posts | where_exp: 'app', 'app.quiz' | first %}
+{%- if taste %}
+<section class="quiz" id="quiz" data-url="{{ taste.url | relative_url }}" hidden>
+  <h2>한 문제 풀어 볼래요?</h2>
+  <p class="sentence"></p>
+  <div class="choices"></div>
+  <p class="result" role="status"></p>
+  <script type="application/json">{{ taste.quiz | jsonify }}</script>
+</section>
+<script src="{{ '/assets/js/quiz.js' | relative_url }}" defer></script>
+{%- endif %}
