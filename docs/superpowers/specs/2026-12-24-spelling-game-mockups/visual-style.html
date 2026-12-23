@@ -1,0 +1,133 @@
+<!DOCTYPE html><meta charset="utf-8"><script>function toggleSelect(){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Do+Hyeon&family=Gaegu:wght@700&display=swap" rel="stylesheet">
+<style>
+.wrap{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;margin-top:24px}
+.pick{width:320px;cursor:pointer}
+.pick h3{font-size:1.15rem;margin:14px 0 4px}
+.pick p{font-size:.92rem;line-height:1.5;word-break:keep-all}
+.phone{position:relative;width:320px;height:600px;border-radius:30px;overflow:hidden;outline:5px solid transparent;outline-offset:5px;word-break:keep-all}
+.pick.selected .phone{outline-color:#ff7a3d}
+.phone button{font:inherit;border:0;cursor:pointer;color:inherit}
+.phone button:focus-visible{outline:4px solid #fff;outline-offset:2px}
+.abs{position:absolute}
+.gap{display:inline-block;min-width:74px;border-bottom:4px dashed currentColor;text-align:center;line-height:1.2}
+.msg{position:absolute;left:0;right:0;text-align:center}
+@keyframes hop{0%,100%{transform:none}35%{transform:translateY(-34px) rotate(-5deg)}70%{transform:translateY(0) scale(1.08,.9)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-9px) rotate(-4deg)}75%{transform:translateX(9px) rotate(4deg)}}
+@media (prefers-reduced-motion:no-preference){
+ .ok .hero{animation:hop .6s}.ok .foe{animation:shake .18s 3}.no .hero{animation:shake .18s 2}
+}
+/* A */
+.a{background:#2c2a72;color:#fff;font-family:'Do Hyeon',sans-serif}
+.a .moon{width:250px;height:250px;border-radius:50%;background:#ffd95a;left:35px;top:92px}
+.a .hill{left:-40px;right:-40px;height:330px;top:318px;background:#1b1a4d;border-radius:50% 50% 0 0/16% 16% 0 0}
+.a .bar{height:16px;border-radius:9px;background:#14133b;overflow:hidden}
+.a .bar i{display:block;height:100%;width:60%;background:#ff5d73;transition:width .4s}
+.a .ans{flex:1;height:76px;border-radius:16px;background:#ffd95a;color:#2c2a72;font-size:25px;box-shadow:0 7px 0 #c9952a}
+.a .ans:active{transform:translateY(5px);box-shadow:0 2px 0 #c9952a}
+/* B */
+.b{background:#7fd3f7;color:#17405e;font-family:'Jua',sans-serif}
+.b .cloud{background:#fff;border-radius:50px}
+.b .ans{width:138px;height:64px;border-radius:18px 18px 30px 30px;background:#5cc46a;color:#fff;font-size:23px;box-shadow:inset 0 -20px 0 #a8693f;padding-bottom:18px;text-shadow:0 2px 0 #2f8a41}
+.b .ans:active{transform:translateY(4px)}
+/* C */
+.c{background:#2f8069;color:#3a3350;font-family:'Jua',sans-serif;background-image:linear-gradient(#ffffff26 1px,transparent 1px),linear-gradient(90deg,#ffffff26 1px,transparent 1px);background-size:20px 20px}
+.c .paper{left:18px;right:18px;top:78px;height:300px;background:#fff repeating-linear-gradient(#fff 0 37px,#b9d8f5 37px 39px);border-radius:6px;transform:rotate(-1.2deg)}
+.c .die{background:#fff;padding:5px;border-radius:20px;box-shadow:0 3px 5px #123c3066}
+.c .ans{width:136px;height:66px;border-radius:15px;font-size:24px;color:#fff;display:block}
+.c .die:active{transform:scale(.95) rotate(-2deg)}
+.c .slot{width:46px;height:46px;border-radius:50%;border:3px dashed #ffffffa8}
+</style>
+
+<h2>어떤 세계에서 맞춤법 퀴즈를 하면 좋을까요?</h2>
+<p class="subtitle">같은 문제를 세 가지 분위기로 그렸습니다. 답 버튼을 눌러 반응을 보고, 마음에 드는 화면의 설명을 눌러 고르세요.</p>
+
+<div class="wrap">
+
+<div class="pick" data-choice="A-도깨비 대결" onclick="toggleSelect(this)">
+ <div class="phone a">
+  <div class="abs moon"></div><div class="abs hill"></div>
+  <div class="abs" style="left:20px;right:20px;top:18px;display:flex;justify-content:space-between;font-size:20px"><span>레벨 4</span><span><b class="score" style="font-weight:400">1250</b>점</span></div>
+  <div class="abs" style="left:20px;right:20px;top:50px"><div style="font-size:15px;margin-bottom:4px">글자 먹는 도깨비의 기운</div><div class="bar"><i></i></div></div>
+  <svg class="abs foe" style="left:70px;top:118px" width="180" height="215" viewBox="0 0 180 215">
+   <path d="M58 48 48 8 82 38ZM122 48 132 8 98 38Z" fill="#fff3cf"/>
+   <path d="M22 122C18 60 50 32 90 32s72 28 68 90c-2 52-22 84-68 84s-66-32-68-84Z" fill="#23b5a0"/>
+   <path d="M30 76 46 44 62 56 78 30 92 52 110 30 120 56 138 46 150 78C120 58 60 58 30 76Z" fill="#7a3fc4"/>
+   <circle cx="62" cy="98" r="17" fill="#fff"/><circle cx="118" cy="98" r="17" fill="#fff"/><circle cx="66" cy="101" r="8" fill="#1b1a4d"/><circle cx="114" cy="101" r="8" fill="#1b1a4d"/>
+   <path d="M44 78 76 86M136 78 104 86" stroke="#1b1a4d" stroke-width="6" stroke-linecap="round"/>
+   <path d="M48 134q42 20 84 0c0 36-16 50-42 50s-42-14-42-50Z" fill="#1b1a4d"/><path d="M60 139l7 15 9-12ZM120 139l-7 15-9-12Z" fill="#fff"/>
+   <text x="90" y="177" font-size="26" text-anchor="middle" fill="#ffd95a" font-family="Do Hyeon">ㅎ</text>
+  </svg>
+  <div class="msg" style="top:350px;font-size:18px;color:#ffd95a">3번 연속 정답!</div>
+  <div class="abs" style="left:18px;right:18px;top:386px;text-align:center;font-size:27px;line-height:1.45">감기가 빨리<br><span class="gap"></span> 좋겠다</div>
+  <div class="abs" style="left:18px;right:18px;bottom:28px;display:flex;gap:14px"><button class="ans" data-r="0">낳았으면</button><button class="ans" data-r="1">나았으면</button></div>
+ </div>
+ <h3>A. 도깨비 대결</h3>
+ <p>글자를 먹어 버린 도깨비를 정답으로 물리칩니다. 단계마다 더 센 도깨비가 나옵니다. 긴장감이 가장 크고 성인도 즐기기 좋지만, 저학년에게는 조금 무서울 수 있습니다.</p>
+</div>
+
+<div class="pick" data-choice="B-자모 섬 모험" onclick="toggleSelect(this)">
+ <div class="phone b">
+  <div class="abs cloud" style="width:120px;height:36px;left:-40px;top:350px;opacity:.75"></div><div class="abs cloud" style="width:90px;height:28px;right:-22px;top:400px;opacity:.75"></div>
+  <div class="abs" style="left:20px;right:20px;top:18px;display:flex;justify-content:space-between;font-size:20px"><span>레벨 4</span><span><b class="score" style="font-weight:400">1250</b>점</span></div>
+  <div class="abs" style="left:24px;right:24px;top:66px;background:#fff;border-radius:26px;padding:18px 12px;text-align:center;font-size:26px;line-height:1.45">감기가 빨리<br><span class="gap"></span> 좋겠다</div>
+  <div class="msg" style="top:196px;font-size:19px">3번 연속 정답!</div>
+  <button class="abs ans" style="left:14px;top:262px" data-r="0">낳았으면</button>
+  <button class="abs ans" style="right:14px;top:238px" data-r="1">나았으면</button>
+  <svg class="abs hero" style="left:95px;top:338px" width="130" height="150" viewBox="0 0 130 150">
+   <path d="M44 138v8M86 138v8" stroke="#d9552f" stroke-width="13" stroke-linecap="round"/>
+   <rect x="51" y="4" width="28" height="13" rx="6.5" fill="#ff7f50"/><rect x="20" y="25" width="90" height="16" rx="8" fill="#ff7f50"/>
+   <circle cx="65" cy="92" r="47" fill="#ff7f50"/><circle cx="65" cy="92" r="31" fill="#fff0dc"/>
+   <circle cx="54" cy="88" r="5.5" fill="#17405e"/><circle cx="76" cy="88" r="5.5" fill="#17405e"/><path d="M57 99q8 9 16 0" stroke="#17405e" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <circle cx="45" cy="99" r="5" fill="#ffb199"/><circle cx="85" cy="99" r="5" fill="#ffb199"/>
+  </svg>
+  <div class="abs" style="left:-20px;right:-20px;bottom:0;height:116px;background:#5cc46a;border-radius:50% 50% 0 0/22% 22% 0 0"></div>
+  <div class="abs" style="left:20px;right:20px;bottom:20px;color:#fff;font-size:17px;text-align:center">다음 섬까지 2문제<div style="display:flex;justify-content:center;gap:10px;margin-top:8px"><svg width="190" height="24" viewBox="0 0 190 24"><path d="M12 12H178" stroke="#fff" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/><g fill="#ffe066"><circle cx="12" cy="12" r="10"/><circle cx="53" cy="12" r="10"/><circle cx="95" cy="12" r="10"/></g><g fill="#3a9a4a"><circle cx="136" cy="12" r="10"/><circle cx="178" cy="12" r="10"/></g></svg></div></div>
+ </div>
+ <h3>B. 자모 섬 모험</h3>
+ <p>ㅎ, ㅁ, ㅇ을 닮은 친구가 정답 발판으로 뛰어오르며 섬을 하나씩 지나갑니다. 가장 밝고 저학년에게 친근합니다. 레벨이 오르는 것이 지도에서 바로 보입니다.</p>
+</div>
+
+<div class="pick" data-choice="C-스티커 공책" onclick="toggleSelect(this)">
+ <div class="phone c">
+  <div class="abs" style="left:20px;right:20px;top:20px;display:flex;justify-content:space-between;font-size:20px;color:#fff"><span>레벨 4</span><span><b class="score" style="font-weight:400">1250</b>점</span></div>
+  <div class="abs paper"></div>
+  <div class="abs" style="left:30px;right:30px;top:106px;text-align:center;font:700 32px/39px Gaegu,sans-serif">감기가 빨리<br><span class="gap" style="border-bottom-width:3px;line-height:1"></span> 좋겠다</div>
+  <svg class="abs hero" style="left:88px;top:212px;filter:drop-shadow(0 3px 3px #0004)" width="144" height="150" viewBox="0 0 144 150">
+   <g stroke="#fff" stroke-width="14" stroke-linejoin="round"><path d="M30 24q42-20 84 0l8 90q-50 26-100 0Z" fill="#fff"/></g>
+   <path d="M30 24q42-20 84 0l8 90q-50 26-100 0Z" fill="#ffc2d4"/><path d="M26 68q46 16 92 0l4 46q-50 26-100 0Z" fill="#4f7fe0"/>
+   <circle cx="56" cy="46" r="6" fill="#3a3350"/><circle cx="88" cy="46" r="6" fill="#3a3350"/><path d="M64 55q8 9 16 0" stroke="#3a3350" stroke-width="4" fill="none" stroke-linecap="round"/>
+   <text x="72" y="107" text-anchor="middle" font-family="Jua" font-size="22" fill="#fff">지우개</text>
+  </svg>
+  <div class="msg" style="top:390px;font-size:18px;color:#fff">3번 연속 정답!</div>
+  <div class="abs" style="left:14px;right:14px;top:424px;display:flex;justify-content:space-between"><div class="die" style="transform:rotate(-2deg)"><button class="ans" style="background:#e8663c" data-r="0">낳았으면</button></div><div class="die" style="transform:rotate(2deg)"><button class="ans" style="background:#7b57c9" data-r="1">나았으면</button></div></div>
+  <div class="abs" style="left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between">
+   <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M23 7l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#ffc531"/></svg>
+   <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M23 38C2 24 10 9 19 12q3 1 4 5 1-4 4-5c9-3 17 12-4 26Z" fill="#ef5b7b"/></svg>
+   <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M8 27a15 13 0 0 1 30 0ZM20 27h6v11h-6Z" fill="#4f7fe0"/></svg>
+   <div class="slot"></div><div class="slot"></div>
+  </div>
+ </div>
+ <h3>C. 스티커 공책</h3>
+ <p>책상 위 공책에 정답 스티커를 붙이고, 미션을 깨면 새 스티커를 모읍니다. 가장 아기자기하고 선물 모으기와 잘 맞습니다. 대신 게임다운 긴장감은 셋 중 가장 약합니다.</p>
+</div>
+</div>
+
+<script>
+document.querySelectorAll('.phone').forEach(function(p){
+  var score=1250, combo=3, timer;
+  p.querySelectorAll('.ans').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.stopPropagation();                       // answering is not choosing a design
+      var ok=b.dataset.r==='1';
+      p.classList.remove('ok','no'); void p.offsetWidth;
+      p.classList.add(ok?'ok':'no');
+      var gap=p.querySelector('.gap'), msg=p.querySelector('.msg');
+      if(ok){combo++;score+=combo*50;p.querySelector('.score').textContent=score;gap.textContent='나았으면';msg.textContent=combo+'번 연속 정답!';}
+      else{combo=0;msg.textContent='병이 나으면 "나았다"예요';}
+      var hp=p.querySelector('.bar i'); if(hp&&ok)hp.style.width='35%';
+      clearTimeout(timer); timer=setTimeout(function(){gap.textContent='';if(hp)hp.style.width='60%';},1800);
+    });
+  });
+});
+</script>

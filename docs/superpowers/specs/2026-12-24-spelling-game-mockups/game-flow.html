@@ -1,0 +1,76 @@
+<!DOCTYPE html><meta charset="utf-8"><script>function toggleSelect(){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+.wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;margin-top:24px}
+.scene{width:270px}
+.scene h3{font-size:1.1rem;margin:14px 0 4px}
+.scene p{font-size:.92rem;line-height:1.5;word-break:keep-all}
+.ph{position:relative;width:270px;height:520px;border-radius:28px;overflow:hidden;font-family:'Jua',sans-serif;color:#17405e;background:#7fd3f7;word-break:keep-all}
+.ph .abs{position:absolute}
+.ph .c{left:0;right:0;text-align:center}
+.row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:20px;padding:9px 14px;margin-bottom:10px;font-size:18px}
+.row span:last-child{margin-left:auto;text-align:right;font-size:15px;line-height:1.3}
+.btn{background:#ff7f50;color:#4a1c08;border-radius:20px;padding:13px;text-align:center;font-size:20px;box-shadow:0 5px 0 #cf5a30}
+.land{width:118px;height:56px;border-radius:18px 18px 30px 30px;background:#5cc46a;box-shadow:inset 0 -18px 0 #a8693f;text-align:center;padding-top:8px;font-size:17px;color:#fff;text-shadow:0 2px 0 #2f8a41}
+.land.off{background:#a9c3cf;box-shadow:inset 0 -18px 0 #8199a5;text-shadow:none;color:#17405e}
+.night{background:#2c2a72;color:#fff}
+.ans{flex:1;border-radius:16px;background:#5cc46a;box-shadow:0 6px 0 #a8693f;color:#fff;font-size:21px;text-align:center;padding:16px 0;text-shadow:0 2px 0 #2f8a41}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="hieut" viewBox="0 0 130 150"><path d="M44 138v8M86 138v8" stroke="#d9552f" stroke-width="13" stroke-linecap="round"/><rect x="51" y="4" width="28" height="13" rx="6.5" fill="#ff7f50"/><rect x="20" y="25" width="90" height="16" rx="8" fill="#ff7f50"/><circle cx="65" cy="92" r="47" fill="#ff7f50"/><circle cx="65" cy="92" r="31" fill="#fff0dc"/><circle cx="54" cy="88" r="5.5" fill="#17405e"/><circle cx="76" cy="88" r="5.5" fill="#17405e"/><path d="M57 99q8 9 16 0" stroke="#17405e" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="mieum" viewBox="0 0 130 150"><path d="M44 138v8M86 138v8" stroke="#5a3aa8" stroke-width="13" stroke-linecap="round"/><rect x="18" y="45" width="94" height="94" rx="16" fill="#8a63d8"/><rect x="34" y="61" width="62" height="62" rx="8" fill="#fff0dc"/><circle cx="54" cy="88" r="5.5" fill="#17405e"/><circle cx="76" cy="88" r="5.5" fill="#17405e"/><path d="M57 100q8 9 16 0" stroke="#17405e" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="ieung" viewBox="0 0 130 150"><path d="M44 138v8M86 138v8" stroke="#c98a00" stroke-width="13" stroke-linecap="round"/><circle cx="65" cy="92" r="47" fill="#ffc531"/><circle cx="65" cy="92" r="31" fill="#fff0dc"/><circle cx="54" cy="88" r="5.5" fill="#17405e"/><circle cx="76" cy="88" r="5.5" fill="#17405e"/><path d="M57 99q8 9 16 0" stroke="#17405e" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+ <symbol id="goblin" viewBox="0 0 180 215"><path d="M58 48 48 8 82 38ZM122 48 132 8 98 38Z" fill="#fff3cf"/><path d="M22 122C18 60 50 32 90 32s72 28 68 90c-2 52-22 84-68 84s-66-32-68-84Z" fill="#23b5a0"/><path d="M30 76 46 44 62 56 78 30 92 52 110 30 120 56 138 46 150 78C120 58 60 58 30 76Z" fill="#7a3fc4"/><circle cx="62" cy="100" r="18" fill="#fff"/><circle cx="118" cy="100" r="18" fill="#fff"/><circle cx="65" cy="102" r="9" fill="#1b1a4d"/><circle cx="115" cy="102" r="9" fill="#1b1a4d"/><path d="M56 144q34 14 68 0c0 26-14 36-34 36s-34-10-34-36Z" fill="#1b1a4d"/><path d="M68 148l6 12 8-10Z" fill="#fff"/><circle cx="40" cy="128" r="8" fill="#6fdccb"/><circle cx="140" cy="128" r="8" fill="#6fdccb"/></symbol>
+ <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C-2 11 4 2 9 4q2 1 3 3 1-2 3-3c5-2 11 7-3 17Z"/></symbol>
+ <symbol id="star" viewBox="0 0 46 46"><circle cx="23" cy="23" r="23" fill="#fff"/><path d="M23 7l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2Z" fill="#ffc531"/></symbol>
+</defs></svg>
+
+<h2>한 판은 이렇게 이어집니다</h2>
+<p class="subtitle">이름과 숫자, 선물은 모두 예시입니다.</p>
+<div class="wrap">
+
+<div class="scene"><div class="ph">
+ <div class="abs c" style="top:30px;font-size:27px">누가 할까요?</div>
+ <div class="abs" style="left:16px;right:16px;top:88px">
+  <div class="row"><svg width="42" height="50"><use href="#hieut"/></svg><span>하늘</span><span>레벨 6<br>2400점</span></div>
+  <div class="row"><svg width="42" height="50"><use href="#mieum"/></svg><span>아빠</span><span>레벨 5<br>2150점</span></div>
+  <div class="row"><svg width="42" height="50"><use href="#ieung"/></svg><span>바다</span><span>레벨 4<br>1250점</span></div>
+  <div class="row" style="background:#ffffff80;justify-content:center">친구 추가</div>
+ </div>
+ <div class="abs btn" style="left:16px;right:16px;bottom:28px">번갈아 대결하기</div>
+</div><h3>1. 친구 고르기</h3><p>별명과 캐릭터만 정하면 됩니다. 점수가 높은 순서로 보여서 이 화면이 곧 순위표입니다.</p></div>
+
+<div class="scene"><div class="ph">
+ <div class="abs" style="left:18px;right:18px;top:18px;display:flex;justify-content:space-between;font-size:18px"><span>레벨 4</span><span>1250점</span></div>
+ <svg class="abs" style="left:0;top:0" width="270" height="520" viewBox="0 0 270 520"><path d="M80 420C210 400 200 330 185 320S60 270 78 220 180 170 185 120" stroke="#fff" stroke-width="7" stroke-dasharray="1 15" stroke-linecap="round" fill="none"/></svg>
+ <div class="abs land" style="left:22px;top:400px">받침 섬</div>
+ <div class="abs land" style="left:132px;top:300px">헷갈려 섬</div>
+ <svg class="abs" style="left:158px;top:228px" width="66" height="76"><use href="#hieut"/></svg>
+ <div class="abs land off" style="left:22px;top:205px">띄어쓰기 섬</div>
+ <div class="abs land off" style="left:130px;top:105px">높임말 섬</div>
+ <svg class="abs" style="left:28px;top:352px" width="48" height="48"><use href="#star"/></svg>
+</div><h3>2. 섬 지도</h3><p>섬마다 배우는 주제가 다릅니다. 섬에서 5문제를 풀면 도깨비가 나타납니다. 문제 화면은 앞서 보신 B안입니다.</p></div>
+
+<div class="scene"><div class="ph night">
+ <div class="abs" style="width:200px;height:200px;border-radius:50%;background:#ffd95a;left:35px;top:78px"></div>
+ <div class="abs" style="left:-40px;right:-40px;top:262px;height:280px;background:#1b1a4d;border-radius:50% 50% 0 0/14% 14% 0 0"></div>
+ <div class="abs" style="left:18px;right:18px;top:18px;display:flex;justify-content:space-between;font-size:17px"><span>헷갈려 도깨비</span><span><svg width="22" height="22" fill="#ff5d73"><use href="#heart"/></svg> <svg width="22" height="22" fill="#ff5d73"><use href="#heart"/></svg> <svg width="22" height="22" fill="#5653a3"><use href="#heart"/></svg></span></div>
+ <div class="abs" style="left:18px;right:18px;top:50px;height:13px;border-radius:7px;background:#14133b"><div style="width:60%;height:100%;border-radius:7px;background:#ff5d73"></div></div>
+ <svg class="abs" style="left:70px;top:88px" width="130" height="156"><use href="#goblin"/></svg>
+ <svg class="abs" style="left:14px;top:228px" width="56" height="65"><use href="#hieut"/></svg>
+ <div class="abs c" style="top:308px;font-size:24px;line-height:1.5">감기가 빨리<br><span style="display:inline-block;width:70px;border-bottom:4px dashed"></span> 좋겠다</div>
+ <div class="abs" style="left:16px;right:16px;bottom:30px;display:flex;gap:12px"><div class="ans">낳았으면</div><div class="ans">나았으면</div></div>
+</div><h3>3. 도깨비 대결</h3><p>5번 맞히면 승리, 3번 틀리면 도깨비가 도망갑니다. 져도 점수는 그대로이고 바로 다시 도전합니다. 무섭지 않도록 표정을 순하게 바꿨습니다.</p></div>
+
+<div class="scene"><div class="ph" style="background:#ffe27a">
+ <div class="abs c" style="top:34px;font-size:29px">미션 성공!</div>
+ <svg class="abs" style="left:75px;top:84px" width="120" height="120"><use href="#star"/></svg>
+ <div class="abs c" style="top:214px;font-size:19px">별 스티커를 받았어요</div>
+ <div class="abs" style="left:16px;right:16px;top:258px;background:#fff;border-radius:22px;padding:16px;font-size:18px;line-height:1.5">걸린 선물<br><span style="font-size:23px">아이스크림</span>
+  <div style="height:16px;border-radius:8px;background:#e4edf2;margin:8px 0 4px"><div style="width:80%;height:100%;border-radius:8px;background:#ff7f50"></div></div>
+  <span style="font-size:16px">스티커 5개 중 4개 모음</span></div>
+ <div class="abs btn" style="left:16px;right:16px;bottom:28px">다음 섬으로 가기</div>
+</div><h3>4. 스티커와 선물</h3><p>도깨비를 이기면 스티커를 받습니다. 보호자가 적어 둔 개수만큼 모으면 실제 선물을 받을 차례입니다.</p></div>
+
+</div>
