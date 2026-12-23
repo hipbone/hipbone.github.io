@@ -242,3 +242,7 @@
 .turn > .hero { width: 9rem; animation: arrive .5s ease-out; }
 .message .parade { margin: 0; }
 .message .parade .hero { width: 6.5rem; }
+
+/* ---- Guardian ---- */
+.guard-head { display: flex; align-items: center; gap: .7rem; }
+.guard-head .hero { width: 2.6rem; }

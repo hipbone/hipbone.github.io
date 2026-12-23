@@ -3,6 +3,7 @@ import { setSound } from './sound.js';
 import { button, el, showScreen } from './ui/dom.js';
 import { download } from './ui/download.js';
 import { renderDuel } from './ui/duel.js';
+import { renderGuardian } from './ui/guardian.js';
 import { renderEdit, renderHome } from './ui/home.js';
 import { renderMap, renderStickers } from './ui/map.js';
 import { renderAdventure } from './ui/quiz.js';
@@ -16,6 +17,7 @@ const screens = {
   adventure: renderAdventure,
   rain: renderRain,
   duel: renderDuel,
+  guardian: renderGuardian,
 };
 
 // Wrapped because even touching window.localStorage throws in some private modes.
