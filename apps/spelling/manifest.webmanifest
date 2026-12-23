@@ -1,0 +1,14 @@
+{
+  "name": "맞춤법 섬 모험",
+  "short_name": "맞춤법 섬",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#7fd3f7",
+  "theme_color": "#7fd3f7",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

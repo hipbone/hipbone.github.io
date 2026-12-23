@@ -1,0 +1,40 @@
+/* ---- Home and profile form ---- */
+.home h2 { text-align: center; }
+.parade { display: flex; justify-content: center; align-items: flex-end; gap: .4rem; margin: 1rem 0; }
+.parade .hero { width: 6rem; }
+.parade .hero:nth-child(2) { width: 8rem; }
+
+.players { display: flex; flex-direction: column; gap: .7rem; }
+.player { border-radius: 1.3rem; background: var(--paper); }
+.player-head {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  padding: .5rem 1rem;
+  text-align: left;
+  font-size: 1.2rem;
+}
+.player-head .hero { flex: none; width: 3.2rem; }
+.player-name { flex: 1; min-width: 0; }
+.player-name small, .player-score small { display: block; }
+.player-score { flex: none; text-align: right; }
+.player-menu { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; padding: .3rem 1rem .5rem; }
+.player-menu .link { grid-column: 1 / -1; }
+
+.home { overflow: hidden; padding-bottom: 0; }
+.ground {
+  margin: .8rem -4rem 0;
+  padding: 1.2rem 0 max(.8rem, env(safe-area-inset-bottom));
+  border-radius: 50% 50% 0 0 / 1.6rem 1.6rem 0 0;
+  background: var(--grass);
+  text-align: center;
+}
+
+.choice-group { display: grid; gap: .6rem; }
+.choice-group:has(.avatar) { grid-template-columns: repeat(3, 1fr); }
+.choice-group:has(.level) { grid-template-columns: repeat(2, 1fr); }
+.choice-group button { min-height: 3.2rem; border: 3px solid var(--line); border-radius: 1rem; }
+.choice-group .hero { width: 4rem; margin: 0 auto; }
+.choice-group button[aria-pressed="true"] { border-color: var(--coral-deep); background: #fff0e6; }
+.panel > .btn { margin-top: .6rem; }
