@@ -1,5 +1,7 @@
 # main links
 main:
+  - title: "앱"
+    url: /apps/
   - title: "전체 글"
     url: /year-archive/
   - title: "카테고리"
