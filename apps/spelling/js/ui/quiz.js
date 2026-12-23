@@ -2,16 +2,21 @@ import { BOSS_HITS, BOSS_MISSES, WALK_COUNT } from '../config.js';
 import { loadContent } from '../content.js';
 import { hasAllGlyphs } from '../glyphs.js';
 import { pickQuestions } from '../picker.js';
-import { isGiftReady, recordAnswer, recordBossWin, recordCombo } from '../profiles.js';
+import { findRewards, recordAnswer, recordBossWin, recordCombo } from '../profiles.js';
 import { answerRound, createRound, retryBoss } from '../round.js';
 import { levelFor } from '../scoring.js';
 import { play } from '../sound.js';
 import { character, goblin, hearts, sticker, stickerName } from './art.js';
 import { button, el, progress, svg, topBar } from './dom.js';
-import { giftPanel } from './map.js';
+import { giftPanel, missionLines } from './map.js';
 
 const FULL_ROUND = WALK_COUNT + BOSS_HITS + BOSS_MISSES - 1;
 const BOSS_ROUND = BOSS_HITS + BOSS_MISSES - 1;
+
+const GUARD_MS = 300; // a double tap on the previous button must not answer the new question
+
+// Both choices of an honorific question are correctly spelled, so say what is being asked.
+const HINTS = { honor: '높임말을 알맞게 쓴 것은?' };
 
 const MARK_OK = '<circle cx="24" cy="24" r="16" fill="none" stroke="#1f7a37" stroke-width="7"/>';
 const MARK_NO = '<path d="M11 11 37 37M37 11 11 37" stroke="#b3261e" stroke-width="7" stroke-linecap="round"/>';
@@ -23,9 +28,12 @@ export function questionCard(question, { rng, scene, onAnswer, onNext }) {
   const sheet = el('div', { class: 'sheet', role: 'status' });
   const inGameFont = hasAllGlyphs(question.sentence + question.answer + question.wrong);
   const card = el('div', { class: inGameFont ? 'card' : 'card system-font' },
+    HINTS[question.island] && el('p', { class: 'hint' }, HINTS[question.island]),
     el('p', { class: 'sentence' }, before, blank, after));
+  const shownAt = performance.now();
 
   const choose = (choice) => {
+    if (performance.now() - shownAt < GUARD_MS) return;
     const correct = choice === question.answer;
     for (const node of buttons) {
       node.disabled = true;
@@ -66,6 +74,7 @@ export async function renderAdventure(app, { profileId, islandId }) {
     const { seen, wrongPoints } = app.profile(profileId);
     return pickQuestions({ questions: pool, count, seen, wrongPoints, rng: Math.random });
   };
+  const atStart = app.profile(profileId);
   let round = createRound();
   let queue = pick(FULL_ROUND);
 
@@ -147,15 +156,15 @@ export async function renderAdventure(app, { profileId, islandId }) {
   }
 
   function showWin() {
-    const before = app.profile(profileId);
-    const profile = recordBossWin(before, level, islandId);
+    const profile = recordBossWin(app.profile(profileId), level, islandId);
     app.update(profile);
     play('win');
-    const gotGift = isGiftReady(profile) && !isGiftReady(before);
+    const rewards = findRewards(atStart, profile);
     message('reward',
-      el('h1', {}, gotGift ? '선물을 받을 차례예요!' : '도깨비를 이겼어요!'),
+      el('h1', {}, rewards.giftReady ? '선물을 받을 차례예요!' : '도깨비를 이겼어요!'),
       sticker(islandId),
       el('p', {}, `${stickerName(islandId)} 스티커를 받았어요`),
+      ...missionLines(rewards),
       giftPanel(profile),
       button('지도로 가기', quit));
   }

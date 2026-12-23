@@ -144,4 +144,5 @@ input[type="text"], input[type="number"], input[type="password"] {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .drop:disabled { opacity: 1 !important; } /* without the fade it would vanish before it can be read */
 }

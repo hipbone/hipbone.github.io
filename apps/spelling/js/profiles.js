@@ -78,6 +78,15 @@ export function giveGift(profile) {
   return { ...profile, gift: { ...profile.gift, got: 0 } };
 }
 
+// What the player gained since `before`: mission names, and whether the gift just became ready.
+export function findRewards(before, after) {
+  const isNew = ({ id }) => after.missions.includes(id) && !before.missions.includes(id);
+  return {
+    missions: MISSIONS.filter(isNew).map((mission) => mission.name),
+    giftReady: isGiftReady(after) && !isGiftReady(before),
+  };
+}
+
 export function ranked(profiles) {
   return [...profiles].sort((a, b) => b.score - a.score);
 }

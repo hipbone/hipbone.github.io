@@ -29,6 +29,7 @@ const storage = {
 const loaded = loadState(storage);
 let visit = 0; // drops a slow screen when the player has already moved on
 let current = null;
+let inside = history.state === 'inside'; // true while a history entry above home exists
 
 export const app = {
   state: loaded.state,
@@ -47,6 +48,7 @@ export const app = {
     app.setState({ ...app.state, profiles });
   },
   async go(name, params = {}) {
+    syncHistory(name);
     visit += 1;
     const mine = visit;
     current?.cleanup?.();
@@ -64,6 +66,26 @@ export const app = {
     showScreen(node);
   },
 };
+
+// One history entry stands for "away from home", so the phone's back gesture
+// returns to the home screen instead of leaving the game.
+function syncHistory(name) {
+  if (name !== 'home' && !inside) {
+    inside = true;
+    history.pushState('inside', '');
+  } else if (name === 'home' && inside) {
+    inside = false;
+    history.back();
+  }
+}
+
+window.addEventListener('popstate', (event) => {
+  const wasInside = inside;
+  inside = event.state === 'inside';
+  if (!wasInside || inside) return;
+  document.querySelector('dialog.box')?.remove();
+  app.go('home');
+});
 
 function errorScreen(retry) {
   return el('section', { class: 'screen center' },

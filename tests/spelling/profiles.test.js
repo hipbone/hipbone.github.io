@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  cleanName, createProfile, giveGift, isGiftReady, isIslandOpen, ranked, recordAnswer, recordBossWin,
+  cleanName, createProfile, findRewards, giveGift, isGiftReady, isIslandOpen, ranked, recordAnswer, recordBossWin,
   recordCombo, recordDuel, recordRain, setGift,
 } from '../../apps/spelling/js/profiles.js';
 
@@ -87,4 +87,11 @@ test('cleanName', () => {
   assert.equal(cleanName('가나다라마바사아자'), null);
   assert.equal(cleanName('<b>별</b>'), '<b>별</b>'); // exactly 8 characters, shown as plain text
   assert.equal(cleanName('👨‍👩‍👧하늘'), '👨‍👩‍👧하늘');
+});
+
+test('rewards list what is new since an earlier profile', () => {
+  const before = setGift(sky(), { name: '아이스크림', need: 1 });
+  const after = recordDuel(before, 300);
+  assert.deepEqual(findRewards(before, after), { missions: ['첫 번갈아 대결'], giftReady: true });
+  assert.deepEqual(findRewards(after, recordDuel(after, 300)), { missions: [], giftReady: false });
 });

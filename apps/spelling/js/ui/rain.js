@@ -1,13 +1,15 @@
 import { RAIN_LIVES } from '../config.js';
 import { loadContent } from '../content.js';
-import { recordRain } from '../profiles.js';
+import { findRewards, recordRain } from '../profiles.js';
 import { createRain, tapDrop, tickRain } from '../rain.js';
 import { levelFor } from '../scoring.js';
 import { play } from '../sound.js';
 import { hearts } from './art.js';
 import { button, el, topBar } from './dom.js';
+import { giftPanel, missionLines } from './map.js';
 
 const EDGE = 6; // keeps long words off the screen edge, in px
+const END_MS = 700; // shows the last word, and keeps the last tap from pressing a result button
 
 export async function renderRain(app, { profileId }) {
   const { level } = app.profile(profileId);
@@ -22,6 +24,8 @@ export async function renderRain(app, { profileId }) {
   let rain = createRain({ words, level, rng: Math.random });
   let frame = 0; // 0 = paused
   let lastTime = 0;
+  let endTimer = 0;
+  let saved = null; // profiles before and after this game, once recorded
   const nodes = new Map(); // drop id -> button
 
   const field = el('div', { class: 'field' });
@@ -80,7 +84,10 @@ export async function renderRain(app, { profileId }) {
     }
     if (rain.score !== before.score) score.textContent = `${rain.score}점`;
     if (rain.lives !== before.lives) lives.replaceChildren(hearts(rain.lives, RAIN_LIVES));
-    if (rain.over) finish();
+    if (rain.over && endTimer === 0) {
+      stop();
+      endTimer = setTimeout(finish, END_MS);
+    }
   }
 
   function loop(time) {
@@ -114,16 +121,25 @@ export async function renderRain(app, { profileId }) {
     cover('잠깐 멈췄어요', '준비되면 이어서 할 수 있어요.', '이어 하기');
   }
 
+  function save() {
+    if (saved) return;
+    const before = app.profile(profileId);
+    saved = { before, after: recordRain(before, rain) };
+    app.update(saved.after);
+  }
+
+  // Runs on every way out of this screen, so the score is always kept.
   function cleanup() {
     stop();
+    clearTimeout(endTimer);
     document.removeEventListener('visibilitychange', pause);
+    save();
   }
 
   function finish() {
     cleanup();
-    const before = app.profile(profileId);
-    const profile = recordRain(before, rain);
-    app.update(profile);
+    const { before, after: profile } = saved;
+    const rewards = findRewards(before, profile);
     play('win');
     const missed = [...new Set(rain.missed)];
     screen.className = 'screen';
@@ -133,8 +149,10 @@ export async function renderRain(app, { profileId }) {
         el('h2', {}, `${rain.pops}개를 터뜨렸어요`),
         el('strong', {}, `+${rain.score}점`),
         levelFor(profile.score) > levelFor(before.score) && el('p', {}, `레벨 ${levelFor(profile.score)} 달성!`),
-        profile.missions.length > before.missions.length && el('p', {}, '특별 미션 성공! 스티커를 받았어요.')),
-      missed.length > 0 && el('div', { class: 'panel' },
+        ...missionLines(rewards),
+        rewards.giftReady && el('p', {}, '선물을 받을 차례예요!')),
+      rewards.giftReady ? giftPanel(profile) : '',
+      missed.length === 0 ? '' : el('div', { class: 'panel' },
         el('h2', {}, '다시 볼 말'),
         el('ul', { class: 'missed' }, ...missed.map((word) =>
           el('li', {}, el('del', {}, word.wrong), el('strong', {}, word.right), el('p', {}, word.explain))))),

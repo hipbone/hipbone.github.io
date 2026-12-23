@@ -2,10 +2,11 @@ import { DUEL_COUNT } from '../config.js';
 import { loadContent } from '../content.js';
 import { answerDuel, createDuel, duelWinners } from '../duel.js';
 import { pickQuestions } from '../picker.js';
-import { ranked, recordAnswer, recordDuel } from '../profiles.js';
+import { findRewards, ranked, recordAnswer, recordDuel } from '../profiles.js';
 import { play } from '../sound.js';
 import { character } from './art.js';
 import { button, el, topBar } from './dom.js';
+import { missionLines } from './map.js';
 import { questionCard } from './quiz.js';
 
 const MIN_PLAYERS = 2;
@@ -93,7 +94,15 @@ export async function renderDuel(app) {
   }
 
   function showResult() {
-    for (const id of duel.playerIds) app.update(recordDuel(app.profile(id), duel.scores[id]));
+    const news = duel.playerIds.flatMap((id) => {
+      const before = app.profile(id);
+      const after = recordDuel(before, duel.scores[id]);
+      app.update(after);
+      const rewards = findRewards(before, after);
+      const lines = missionLines(rewards);
+      if (rewards.giftReady) lines.push(el('p', {}, `선물을 받을 차례예요! (${after.gift.name})`));
+      return lines.length > 0 ? [el('div', { class: 'panel' }, el('h2', {}, after.name), ...lines)] : [];
+    });
     const winners = duelWinners(duel).map((id) => app.profile(id));
     play('win');
     show('center message reward',
@@ -101,6 +110,7 @@ export async function renderDuel(app) {
       el('h1', {}, winners.length > 1 ? '공동 우승!' : '우승!'),
       el('p', {}, winners.map((profile) => profile.name).join(', ')),
       scoreboard(),
+      ...news,
       button('한 번 더', () => app.go('duel')),
       button('처음으로', home, 'btn quiet'));
   }

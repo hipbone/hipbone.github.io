@@ -45,6 +45,10 @@ export async function renderMap(app, { profileId }) {
       button('글자 비', () => app.go('rain', { profileId }), 'btn sea')));
 }
 
+export function missionLines({ missions }) {
+  return missions.map((name) => el('p', {}, `특별 미션 '${name}' 성공! 스티커를 받았어요.`));
+}
+
 export function giftPanel(profile) {
   const { gift } = profile;
   if (!gift) return null;
