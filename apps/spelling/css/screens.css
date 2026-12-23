@@ -38,3 +38,151 @@
 .choice-group .hero { width: 4rem; margin: 0 auto; }
 .choice-group button[aria-pressed="true"] { border-color: var(--coral-deep); background: #fff0e6; }
 .panel > .btn { margin-top: .6rem; }
+
+/* ---- Island map ---- */
+.level-bar { display: flex; align-items: center; gap: .7rem; }
+.level-bar .meter { flex: 1; }
+.islands { flex: 1; display: flex; flex-direction: column-reverse; justify-content: space-around; gap: .4rem; }
+.island-row { position: relative; display: flex; align-items: flex-end; gap: .4rem; min-height: 5.6rem; }
+.island-row:nth-child(even) { flex-direction: row-reverse; }
+/* Dotted path up to the next island. */
+.island-row:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 32%;
+  bottom: 4.6rem;
+  width: 36%;
+  height: 2.2rem;
+  border-bottom: .45rem dotted #fff;
+  transform: rotate(-16deg);
+}
+.island-row:nth-child(even):not(:last-child)::before { transform: rotate(16deg); }
+.island {
+  position: relative;
+  width: 58%;
+  min-height: 4.6rem;
+  padding: .3rem .6rem 1.4rem;
+  border-radius: 1.4rem 1.4rem 2.4rem 2.4rem;
+  background: var(--grass);
+  box-shadow: inset 0 -1.2rem 0 var(--soil);
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+.island small { display: block; }
+.island:disabled { background: #b7cdd8; box-shadow: inset 0 -1.2rem 0 #8ba3b0; }
+.island:not(:disabled):active { transform: translateY(.2rem); }
+.island-row .hero { position: relative; width: 4rem; }
+.island-row .sticker { position: relative; width: 3rem; }
+
+.gift strong { font-size: 1.5rem; font-weight: 400; }
+.stickers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem .5rem; text-align: center; }
+.stickers .sticker { width: 4rem; margin: 0 auto .2rem; }
+.missions li { display: flex; align-items: center; gap: .7rem; padding: .3rem 0; }
+.missions small { margin-left: auto; flex: none; }
+.missions .sticker { flex: none; width: 2.6rem; }
+.missions li:not(.done) .sticker { filter: grayscale(1); opacity: .45; }
+
+/* ---- Question card (adventure and duel) ---- */
+/* The ground rises on tall screens so the answer sheet does not hide the hero. */
+.quiz { --ground: clamp(4rem, 100dvh - 34rem, 12.5rem); overflow: hidden; }
+.quiz::before { /* the ground the hero stands on */
+  content: "";
+  position: absolute;
+  inset: auto -4rem 0;
+  height: calc(var(--ground) + 3rem);
+  border-radius: 50% 50% 0 0 / 2rem 2rem 0 0;
+  background: var(--grass);
+}
+.steps { display: flex; justify-content: center; gap: .6rem; }
+.steps li { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #ffffff8c; }
+.steps .done { background: var(--sun); }
+.steps .now { background: var(--coral); outline: 3px solid #fff; }
+
+.card { position: relative; flex: 1; display: flex; flex-direction: column; gap: 1.2rem; }
+.sentence {
+  min-height: 6.5rem;
+  padding: 1rem;
+  border-radius: 1.6rem;
+  background: var(--paper);
+  text-align: center;
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+.blank { display: inline-block; min-width: 5rem; padding: 0 .3rem; border-bottom: .25rem dashed currentColor; line-height: 1.35; }
+.blank.filled { min-width: 0; border-bottom-style: solid; border-color: #1f7a37; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.choice {
+  min-height: 5rem;
+  padding: .4rem .4rem 1.4rem;
+  border-radius: 1.2rem 1.2rem 2rem 2rem;
+  background: var(--grass);
+  box-shadow: inset 0 -1.2rem 0 var(--soil);
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+.choice:not(:disabled):active { transform: translateY(.25rem); }
+.choice:disabled { opacity: .5; }
+.choice.right { opacity: 1; outline: .3rem solid #fff; }
+.scene { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 9rem; padding-bottom: var(--ground); }
+.scene .hero { width: 7.5rem; }
+
+.sheet {
+  position: fixed;
+  z-index: 2;
+  left: 50%;
+  bottom: 0;
+  width: min(100%, 36rem);
+  padding: 1rem 1.1rem max(1.1rem, env(safe-area-inset-bottom));
+  border-radius: 1.6rem 1.6rem 0 0;
+  background: var(--paper);
+  box-shadow: 0 -.3rem 0 var(--line);
+  color: var(--ink);
+  transform: translate(-50%, 105%);
+  visibility: hidden;
+  transition: transform .25s ease-out, visibility .25s;
+}
+.sheet.open { transform: translate(-50%, 0); visibility: visible; }
+.sheet .btn { width: 100%; margin-top: .8rem; }
+.verdict { display: flex; align-items: center; gap: .5rem; margin-bottom: .3rem; font-size: 1.25rem; }
+.verdict svg { flex: none; width: 2rem; height: 2rem; }
+.verdict strong { font-weight: 400; }
+.verdict .extra { margin-left: auto; text-align: right; font-size: 1.05rem; color: #a03d17; }
+
+/* Goblin battle: the scene moves above the sentence and the sky turns to night. */
+.boss { max-width: none; background: var(--night); color: #fff; }
+.boss > * { width: 100%; max-width: 34rem; margin-inline: auto; }
+.boss::before { max-width: none; height: 58%; background: var(--night-deep); }
+.boss .top, .boss .boss-bar, .boss .card { position: relative; }
+.boss .back { color: var(--ink); }
+.boss .scene { order: -1; flex: none; height: 11.5rem; padding: 0; align-items: flex-end; }
+.boss .scene::before { content: ""; position: absolute; bottom: -.5rem; width: 12rem; height: 12rem; border-radius: 50%; background: var(--sun); clip-path: inset(0 0 .5rem); }
+.boss .goblin { position: relative; width: 9rem; }
+.boss .scene .hero { position: absolute; left: 0; bottom: 0; width: 4rem; }
+.boss .sentence { min-height: 0; padding: .4rem; background: none; color: #fff; }
+.boss .blank.filled { border-color: var(--sun); }
+.boss .choice { color: var(--ink); }
+.boss-bar { display: grid; gap: .3rem; }
+.boss-bar .meter { background: #14133b; }
+.boss-bar .meter i { background: #ff5d73; }
+.hearts { display: flex; gap: .2rem; }
+.hearts svg { width: 1.7rem; height: 1.7rem; color: #ff5d73; }
+.hearts .off { opacity: .28; filter: grayscale(1); }
+
+/* ---- Messages between questions ---- */
+.message { max-width: none; align-items: center; gap: 1rem; }
+.message > * { max-width: 26rem; }
+.message > .btn, .message > .panel { width: 100%; }
+.message h1 { font-size: 1.8rem; }
+.message p { font-size: 1.15rem; }
+.message .goblin { width: 12rem; padding: 1rem; border-radius: 50%; background: var(--sun); }
+.message.night { background: var(--night); color: #fff; }
+.message.reward { background: #ffe27a; }
+.message .sticker { width: 10rem; }
+
+@keyframes hop { 40% { transform: translateY(-3.5rem) rotate(-6deg); } 75% { transform: translateY(0) scale(1.08, .92); } }
+@keyframes shake { 25% { transform: translateX(-.6rem) rotate(-3deg); } 75% { transform: translateX(.6rem) rotate(3deg); } }
+@keyframes arrive { from { transform: scale(.4) rotate(-20deg); } 70% { transform: scale(1.12) rotate(4deg); } }
+.ok .hero { animation: hop .6s; }
+.no .hero { animation: shake .2s 2; }
+.ok .goblin { animation: shake .2s 3; }
+.message .sticker, .message .goblin { animation: arrive .5s ease-out; }

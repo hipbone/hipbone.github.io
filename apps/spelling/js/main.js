@@ -3,8 +3,16 @@ import { setSound } from './sound.js';
 import { button, el, showScreen } from './ui/dom.js';
 import { download } from './ui/download.js';
 import { renderEdit, renderHome } from './ui/home.js';
+import { renderMap, renderStickers } from './ui/map.js';
+import { renderAdventure } from './ui/quiz.js';
 
-const screens = { home: renderHome, edit: renderEdit };
+const screens = {
+  home: renderHome,
+  edit: renderEdit,
+  map: renderMap,
+  stickers: renderStickers,
+  adventure: renderAdventure,
+};
 
 // Wrapped because even touching window.localStorage throws in some private modes.
 const storage = {
