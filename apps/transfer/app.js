@@ -59,7 +59,7 @@ function resultNodes(inputs, result) {
   const rows = result.endMs === null
     ? [['종료 예정', '날짜로 나타낼 수 없을 만큼 오래 걸려요']]
     : [['종료 예정 (KST)', formatClock(result.endMs, 'Asia/Seoul')], ['종료 예정 (UTC)', formatClock(result.endMs, 'UTC')]];
-  if (isTimeMode && result.requiredBps !== null) rows.push(['윈도우 안에 끝낼 대역폭', formatRate(result.requiredBps)]);
+  if (isTimeMode && result.requiredBps !== null) rows.push(['필요 대역폭', formatRate(result.requiredBps)]);
   const table = element('dl', '');
   table.append(...rows.flatMap(([name, value]) => [element('dt', name), element('dd', value)]));
   return [...nodes, table];

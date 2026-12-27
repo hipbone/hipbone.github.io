@@ -55,3 +55,14 @@ node tests/spelling/report.js --table > docs/spelling-questions.md   # 검토용
 - 문제는 `data/`의 난이도별 JSON에 있다: `e1` 초등 저학년, `e2` 초등 고학년, `m` 중·고등, `a` 성인.
 - 문제를 추가할 때는 표현(`point`)마다 문장 3개를 쓰고, [표준국어대사전](https://kdict.korean.go.kr/standard/main/main.do)이나 한글 맞춤법에서 확인한 근거를 `source`에 적는다. 추가한 뒤 테스트를 실행한다.
 - 글자 비 낱말에는 게임 글꼴(Jua)에 있는 글자만 쓴다. 없는 글자가 있으면 테스트가 알려 준다.
+
+### 데이터 전송 시간 계산기 (`apps/transfer/`)
+
+Node 24 이상이 필요하고 설치할 패키지는 없다.
+
+```sh
+node --test 'tests/transfer/*.test.js'   # 단위 변환, 시각, 링크·저장값 검사
+```
+
+- `calc.js`: 계산, 표시 형식, 링크와 저장값 검사. 화면을 쓰지 않아 Node로 테스트한다.
+- `app.js`: 입력 읽기, 결과 표시, 시나리오 저장, 링크 복사
