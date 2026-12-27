@@ -102,11 +102,12 @@ export function formatRate(bps) {
   return `${value.toLocaleString('ko-KR', { maximumFractionDigits: 2 })} ${unit}`;
 }
 
+/** Rounds to the minute like formatDuration, so start + duration matches the end on screen. */
 export function formatClock(ms, timeZone) {
   const format = new Intl.DateTimeFormat('en-US', {
     timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
   });
-  const part = Object.fromEntries(format.formatToParts(ms).map(({ type, value }) => [type, value]));
+  const part = Object.fromEntries(format.formatToParts(Math.round(ms / 60000) * 60000).map(({ type, value }) => [type, value]));
   return `${part.year}-${part.month}-${part.day} ${part.hour}:${part.minute}`;
 }
 

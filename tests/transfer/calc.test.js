@@ -69,3 +69,8 @@ test('broken saved data keeps the readable scenarios', () => {
   const saved = JSON.stringify([{ name: 'DB 백업', inputs: base }, null, { name: 3 }]);
   assert.deepEqual(parseScenarios(saved, NOW), [{ name: 'DB 백업', inputs: base }]);
 });
+test('start plus the shown duration equals the shown end', () => {
+  const r = evaluate({ ...base, size: 1.5, sizeUnit: 'TB', eff: 81 }); // 14,814.8 s = 4h 6m 54.8s
+  assert.equal(formatDuration(r.seconds), '4시간 7분');
+  assert.equal(formatClock(r.endMs, 'Asia/Seoul'), '2026-12-27 05:07');
+});
