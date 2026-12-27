@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>데이터 전송 시간 계산기</title>
+  <meta name="description" content="용량과 대역폭으로 백업이 제시간에 끝나는지 보는 계산기">
+  <meta name="robots" content="noindex"> <!-- search results should lead to the post at /transfer/ -->
+  <meta name="theme-color" content="#17594a">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>데이터 전송 시간 계산기</h1>
+    <a href="../../">다른 앱 보기</a>
+  </header>
+  <noscript>계산하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  <main>
+    <form id="form" autocomplete="off" novalidate>
+      <fieldset class="modes">
+        <legend>무엇을 계산할까요?</legend>
+        <label><input type="radio" name="mode" value="time" checked><span>소요 시간</span></label>
+        <label><input type="radio" name="mode" value="rate"><span>필요 대역폭</span></label>
+      </fieldset>
+
+      <div class="field">
+        <label for="size">용량</label>
+        <div class="pair">
+          <input id="size" name="size" type="number" inputmode="decimal" min="0" step="any">
+          <select name="sizeUnit" aria-label="용량 단위"></select>
+        </div>
+      </div>
+
+      <div class="field" data-mode="time">
+        <label for="rate">대역폭</label>
+        <div class="pair">
+          <input id="rate" name="rate" type="number" inputmode="decimal" min="0" step="any">
+          <select name="rateUnit" aria-label="대역폭 단위"></select>
+        </div>
+      </div>
+
+      <div class="field" data-mode="rate" hidden>
+        <label for="target">목표 시간</label>
+        <div class="pair">
+          <input id="target" name="target" type="number" inputmode="decimal" min="0" step="any">
+          <span class="unit">시간</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="eff">효율 <output id="eff-value" for="eff"></output></label>
+        <input id="eff" name="eff" type="range" min="1" max="100" aria-describedby="eff-help">
+        <p class="help" id="eff-help">회선 손실만 반영해요. 압축해서 보낸다면 용량에 압축 후 크기를 넣으세요.</p>
+      </div>
+
+      <div class="field">
+        <label for="start">시작 시각 (KST)</label>
+        <input id="start" name="start" type="datetime-local">
+      </div>
+
+      <div class="field" data-mode="time">
+        <label for="window">백업 윈도우</label>
+        <div class="pair">
+          <input id="window" name="window" type="number" inputmode="decimal" min="0" step="any" aria-describedby="window-help">
+          <span class="unit">시간</span>
+        </div>
+        <p class="help" id="window-help">시작 시각부터 쓸 수 있는 시간이에요. 비워 두면 비교하지 않아요.</p>
+      </div>
+    </form>
+
+    <div class="side">
+      <section class="result" aria-label="계산 결과">
+        <div id="result" role="status"></div>
+        <p class="help">이론치예요. 디스크 속도나 동시 작업에 따라 더 걸릴 수 있어요.</p>
+        <button type="button" id="copy">링크 복사</button>
+        <p id="copy-message" role="status"></p>
+        <input id="copy-link" aria-label="공유 링크" readonly hidden>
+      </section>
+
+      <section class="scenarios">
+        <h2>시나리오</h2>
+        <form id="save-form" class="pair" autocomplete="off">
+          <input name="name" maxlength="40" placeholder="예: DB 전체 백업" aria-label="시나리오 이름" required>
+          <button id="save">저장</button>
+        </form>
+        <p id="save-message" role="status"></p>
+        <ul id="list"></ul>
+        <p class="help">이 브라우저에만 저장돼요.</p>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
