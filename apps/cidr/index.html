@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CIDR 서브넷 계산기</title>
+  <meta name="description" content="서브넷을 계산하고 겹치는 대역을 찾는 계산기">
+  <meta name="robots" content="noindex"> <!-- search results should lead to the post at /cidr/ -->
+  <meta name="theme-color" content="#17594a">
+  <link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>CIDR 서브넷 계산기</h1>
+    <a href="../../">다른 앱 보기</a>
+  </header>
+  <noscript>계산하려면 브라우저에서 자바스크립트를 켜 주세요.</noscript>
+  <main>
+    <form id="form" autocomplete="off" novalidate>
+      <fieldset class="modes">
+        <legend>무엇을 할까요?</legend>
+        <label><input type="radio" name="mode" value="analyze" checked><span>분석</span></label>
+        <label><input type="radio" name="mode" value="overlap"><span>겹침 검사</span></label>
+        <label><input type="radio" name="mode" value="split"><span>분할</span></label>
+      </fieldset>
+
+      <div class="field" data-modes="analyze split">
+        <label for="cidr">CIDR</label>
+        <input id="cidr" name="cidr" value="10.20.0.0/22" placeholder="예: 10.20.0.0/22" maxlength="40" spellcheck="false" autocapitalize="off">
+      </div>
+
+      <div class="field" data-modes="split" hidden>
+        <label for="prefix">나눌 크기</label>
+        <select id="prefix" name="prefix" aria-describedby="prefix-help"></select>
+        <p class="help" id="prefix-help">한 번에 4,096개까지 나눌 수 있어요.</p>
+      </div>
+
+      <div class="field" data-modes="overlap" hidden>
+        <label for="list">CIDR 목록</label>
+        <textarea id="list" name="list" rows="10" spellcheck="false" autocapitalize="off" aria-describedby="list-help">10.20.0.0/22
+10.20.1.0/24
+10.30.0.0/16</textarea>
+        <p class="help" id="list-help">한 줄에 하나씩 넣으세요. # 뒤의 메모는 건너뛰고, 이 목록은 저장하지 않아요.</p>
+      </div>
+
+      <div class="field" data-modes="analyze split">
+        <label class="check"><input type="checkbox" id="remember">최근 입력 기억하기</label>
+        <p class="help">이 브라우저에만 저장하고, 끄면 바로 지워요.</p>
+        <p id="remember-message" role="status"></p>
+        <ul id="recent" aria-label="최근 입력"></ul>
+      </div>
+    </form>
+
+    <section class="result" aria-label="결과">
+      <p id="summary" class="main-value" role="status"></p>
+      <div id="detail"></div>
+      <div id="csv" hidden>
+        <button type="button" id="copy">CSV 복사</button>
+        <p id="copy-message" role="status"></p>
+        <textarea id="copy-text" aria-label="CSV" rows="6" readonly hidden></textarea>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
